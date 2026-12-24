@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#0b1622" />
   <title>مِرساة HG | منصة شاملة لدعم التاريخ والجغرافيا — زكرياء الدواويس</title>
   <meta name="description" content="منصة شاملة لدعم تعثرات التاريخ والجغرافيا في السلك التأهيلي: الجوانب المعرفية والمهارية والوجدانية ومنهجية التعامل مع الوثائق والدعامات." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
       --bg: #0b1622;
@@ -474,9 +477,11 @@
       }
     ];
 
+    const STORAGE_KEY_STATE = "mersat_hg_complete_v2";
+
     function loadState() {
       try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY_STATE) || "{}");
         return {
           solved: Array.isArray(s.solved) ? s.solved : [],
           errors: Array.isArray(s.errors) ? s.errors : [],
@@ -491,7 +496,7 @@
     let hintIndex = 0;
 
     function save() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      try { localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state)); } catch {}
     }
 
     function renderDocGuides() {
@@ -643,6 +648,14 @@
       document.getElementById("workshop").innerHTML = "";
       document.getElementById("exportNotice").innerHTML = "";
     };
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch((err) => {
+          console.error("SW registration failed:", err);
+        });
+      });
+    }
 
     renderDocGuides(); renderFilters(); renderStats(); renderList(); renderErrors();
   </script>
