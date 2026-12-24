@@ -1,0 +1,21 @@
+{
+  "name": "مِرساة HG — منصة شاملة لدعم التاريخ والجغرافيا",
+  "short_name": "مِرساة HG",
+  "description": "منصة شاملة لدعم تعثرات التاريخ والجغرافيا في السلك التأهيلي — إعداد وتأطير: زكرياء الدواويس.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1622",
+  "theme_color": "#0b1622",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

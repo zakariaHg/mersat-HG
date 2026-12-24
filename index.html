@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1622" />
+  <title>مِرساة HG | منصة شاملة لدعم التاريخ والجغرافيا — زكرياء الدواويس</title>
+  <meta name="description" content="منصة شاملة لدعم تعثرات التاريخ والجغرافيا في السلك التأهيلي: الجوانب المعرفية والمهارية والوجدانية ومنهجية التعامل مع الوثائق والدعامات." />
+  <style>
+    :root {
+      --bg: #0b1622;
+      --surface: #132436;
+      --surface-2: #192f47;
+      --text: #f1f5f9;
+      --muted: #9fb3c8;
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #d99b26;
+      --cog: #38bdf8;
+      --skill: #22c55e;
+      --aff: #f472b6;
+      --doc: #e09f3e;
+      --err: #ef4444;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 18px 14px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .brand { display: flex; align-items: flex-start; gap: 12px; flex: 1 1 280px; min-width: 0; }
+    .brand svg { flex-shrink: 0; margin-top: 2px; border-radius: 12px; }
+    .brand-text { min-width: 0; }
+    .brand h1 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    .author { margin: 4px 0 0; color: var(--accent); font-size: 0.85rem; }
+    .stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { background: var(--surface-2); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.83rem; }
+
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .pillar-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .pillar-card strong { display: block; margin-bottom: 3px; font-size: 0.95rem; }
+    .pillar-card span { display: block; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+
+    .filters, .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 13px; cursor: pointer; font-size: 0.86rem;
+      flex: 1 1 auto; text-align: center;
+    }
+    .chip.active { background: var(--accent); color: #0b1622; border-color: var(--accent); font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 14px; }
+    .card h3 { margin: 4px 0 6px; font-size: 1.03rem; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap; }
+    .tag-cognitive { color: var(--cog); font-weight: 700; }
+    .tag-skill { color: var(--skill); font-weight: 700; }
+    .tag-affective { color: var(--aff); font-weight: 700; }
+    .tag-docs { color: var(--doc); font-weight: 700; }
+
+    .doc-box {
+      background: var(--bg); border-right: 4px solid var(--accent); border-radius: 10px;
+      padding: 12px 14px; margin: 10px 0; color: #e2e8f0;
+    }
+    .steps { margin: 8px 0 0; padding-right: 20px; color: var(--muted); }
+    .steps li { margin-bottom: 6px; }
+
+    .options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt-btn {
+      text-align: right; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; cursor: pointer; font-size: 0.94rem;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .btn {
+      background: var(--accent); color: #0b1622; border: none; border-radius: 10px;
+      padding: 8px 13px; font-weight: 700; cursor: pointer; font-size: 0.86rem;
+    }
+    .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn.calm {
+      background: rgba(244, 114, 182, 0.14);
+      color: #fbcfe8;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+    }
+    .feedback { margin-top: 14px; border-radius: 14px; padding: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+    .feedback.err { border-color: rgba(239, 68, 68, 0.55); }
+    .feedback.ok { border-color: rgba(22, 163, 74, 0.55); }
+    .rescue-box {
+      margin-top: 14px; padding: 14px; border-radius: 14px;
+      background: rgba(217, 155, 38, 0.1); border: 1px solid rgba(217, 155, 38, 0.45);
+    }
+    .error-list { margin: 0; padding-right: 18px; }
+    .error-list li { margin-bottom: 6px; }
+    .footer {
+      margin-top: 22px; text-align: center; color: var(--muted);
+      font-size: 0.85rem; padding: 14px 8px; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <svg width="48" height="48" viewBox="0 0 128 128" role="img" aria-label="شعار مرساة HG">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0f2338" />
+              <stop offset="100%" stop-color="#1b3b5c" />
+            </linearGradient>
+          </defs>
+          <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
+          <rect x="24" y="20" width="80" height="88" rx="12" fill="none" stroke="#d99b26" stroke-width="3" opacity="0.65" />
+          <circle cx="64" cy="40" r="9" fill="none" stroke="#f8fafc" stroke-width="5" />
+          <line x1="64" y1="49" x2="64" y2="96" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" />
+          <line x1="46" y1="62" x2="82" y2="62" stroke="#22c55e" stroke-width="5" stroke-linecap="round" />
+          <path d="M38 78 Q64 108 90 78" fill="none" stroke="#d99b26" stroke-width="5.5" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <h1>مِرساة HG</h1>
+          <p>منصة شاملة لدعم التاريخ والجغرافيا — السلك التأهيلي</p>
+          <p class="author">إعداد وتأطير: <strong>زكرياء الدواويس</strong></p>
+        </div>
+      </div>
+      <div class="stats">
+        <span class="pill" id="solvedCount">معالج: 0/0</span>
+        <span class="pill" id="errorCount">دفتر الأخطاء: 0</span>
+        <button class="btn calm" id="calmBtn" type="button">دعم وجداني</button>
+      </div>
+    </header>
+
+    <section class="pillars" aria-label="الأبعاد الثلاثة للدعم">
+      <div class="pillar-card"><strong class="tag-cognitive">الجانب المعرفي</strong><span>ضبط المفاهيم، الربط الزمني والمجالي، وتفادي الخلط بين المعطيات.</span></div>
+      <div class="pillar-card"><strong class="tag-skill">الجانب المهاري</strong><span>السياق، الفكرة الأساس، الوصف، التفسير، المقارنة، والتركيب.</span></div>
+      <div class="pillar-card"><strong class="tag-affective">الجانب الوجداني والمنهجي</strong><span>تجاوز الرهبة، إدارة الوقت، وبناء الثقة عبر محاولة الإنقاذ.</span></div>
+    </section>
+
+    <section class="card" aria-label="دليل التعامل مع الوثائق والدعامات">
+      <div class="meta">
+        <strong class="tag-docs">دليل التعامل مع الوثائق والدعامات</strong>
+        <span>خطوات منهجية قبل الإجابة</span>
+      </div>
+      <div class="tabs" id="docTabs"></div>
+      <div id="docGuideContent"></div>
+    </section>
+
+    <nav class="filters" id="domainFilters" aria-label="تصفية حسب الجانب أو الدعامة"></nav>
+    <section class="grid" id="scenariosList" aria-label="الوضعيات العلاجية"></section>
+    <section id="workshop" aria-live="polite"></section>
+
+    <section class="card">
+      <div class="meta">
+        <h2 style="margin:0;">دفتر الأخطاء والتثبيت</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn secondary" id="exportBtn" type="button">نسخ ملخص السجل</button>
+          <button class="btn secondary" id="resetBtn" type="button">إعادة ضبط السجل</button>
+        </div>
+      </div>
+      <div id="errorLog"></div>
+      <div id="exportNotice"></div>
+    </section>
+
+    <footer class="footer">
+      مِرساة HG — منصة دعم ومعالجة التاريخ والجغرافيا • إعداد: <strong>زكرياء الدواويس</strong>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "mersat_hg_complete_v2";
+
+    const DOC_GUIDES = [
+      {
+        id: "text",
+        label: "النص التاريخي",
+        steps: [
+          "حدّد الإطار الزماني والمكاني والمصدر وطبيعة النص أولاً.",
+          "اقرأ المطلوب قبل استخراج المعطيات لتعرف زاوية المعالجة.",
+          "صِغ الفكرة الأساس بأسلوبك الخاص دون نقل حرفي للجمل.",
+          "اربط بين السبب والنتيجة أو التحول التاريخي بوضوح."
+        ]
+      },
+      {
+        id: "table_chart",
+        label: "الجدول والمبيان",
+        steps: [
+          "اقرأ العنوان والوحدة والمفتاح والإطار الزمني/المجالي.",
+          "فرّق بين الوصف (اتجاه، ارتفاع/انخفاض، فرق رقمي) والتفسير (عوامل/آليات).",
+          "لا تكتفِ بقراءة قيمة واحدة؛ قارن بين الفئات أو الفترات."
+        ]
+      },
+      {
+        id: "map",
+        label: "الخريطة والدعامة المجالية",
+        steps: [
+          "انطلق من المفتاح والاتجاهات والرموز لتحديد التوطين الدقيق.",
+          "لاحظ التمركز أو التشتت أو التباين بين المجال المركزي والهامشي.",
+          "اربط التوزيع المجالي بعوامل تاريخية أو طبيعية أو تنظيمية."
+        ]
+      },
+      {
+        id: "image_poster",
+        label: "الصورة / الملصق / الكاريكاتور",
+        steps: [
+          "صف العناصر الظاهرة باختصار (شخصيات، رموز، شعارات، أرقام).",
+          "حدّد الرسالة أو الموقف الضمني الذي يريد صانع الدعامة إيصاله.",
+          "أعد الدعامة إلى سياقها التاريخي أو القضية الجغرافية المطروحة."
+        ]
+      }
+    ];
+
+    const SCENARIOS = [
+      // === الجانب المعرفي (4 أمثلة) ===
+      {
+        id: "cog-01", domain: "cognitive", domainLabel: "معرفي", subject: "التاريخ • نص",
+        skill: "الربط الزمني والمفاهيمي", title: "التمييز بين الأزمة والنتيجة الهيكلية",
+        doc: "«ظهرت بوادر أزمة 1929 في البورصة، لكن أثرها الأعمق تمثّل في إعادة رسم دور الدولة في الاقتصاد.»",
+        question: "أي اختيار يعبّر عن ضبط معرفي سليم للحدث؟",
+        hints: ["تلميح 1: فرّق بين شرارة الانطلاق والتحول البنيوي.", "تلميح 2: انتبه لعدم اختزال الأزمة في رقم واحد."],
+        options: [
+          { id: "o1", label: "الأزمة مجرد تراجع عابر لأسعار الأسهم دون أثر مؤسساتي.", errorType: "concept", errorTitle: "تعثر معرفي: اختزال المفهوم", whyWrong: "أهملت التحول في السياسات العمومية وتدخل الدولة." },
+          { id: "o2", label: "تراجع البورصة شكّل منطلقاً لتحولات اقتصادية واجتماعية أوسع.", errorType: null }
+        ],
+        modelAnswer: "تراجع البورصة شكّل منطلقاً لتحولات اقتصادية واجتماعية أوسع.",
+        goldenRule: "المفهوم التاريخي يُفهم بحدوده الزمنية وبشبكة علاقاته.",
+        rescue: {
+          prompt: "محاولة إنقاذ: ما العنصر الضروري لضبط مفهوم تاريخي؟",
+          choices: [
+            { id: "a", text: "الإطار الزمني والوظيفة/الدلالة في سياقه.", correct: true },
+            { id: "b", text: "حفظ تعريف واحد حرفياً دون فهم.", correct: false }
+          ],
+          feedback: "ممتاز! ربطت المفهوم بسياقه."
+        }
+      },
+      {
+        id: "cog-02", domain: "cognitive", domainLabel: "معرفي", subject: "الجغرافيا • جدول",
+        skill: "ضبط المفاهيم المجالية", title: "التنمية البشرية مقابل النمو الاقتصادي",
+        doc: "«قد يسجل بلد ارتفاعاً في الناتج الداخلي الخام دون أن ينعكس تلقائياً على الصحة والتعليم والعيش الكريم.»",
+        question: "ما الفرق الجوهري بين المفهومين؟",
+        hints: ["تلميح 1: النمو رقمي/إنتاجي؛ التنمية أوسع وأكثر شمولاً.", "تلميح 2: راقب أثر توزيع الثروة على السكان."],
+        options: [
+          { id: "o1", label: "المفهومان متطابقان تماماً ولا فرق بينهما.", errorType: "concept", errorTitle: "تعثر معرفي: خلط المفاهيم", whyWrong: "النمو يقيس حجم الإنتاج، بينما التنمية تقيس تحسن أوضاع الإنسان." },
+          { id: "o2", label: "النمو كمّي اقتصادي، والتنمية أبعاد بشرية واجتماعية ومجالية.", errorType: null }
+        ],
+        modelAnswer: "النمو كمّي اقتصادي، والتنمية أبعاد بشرية واجتماعية ومجالية.",
+        goldenRule: "لا تخلط بين قياس حجم الإنتاج وبين جودة حياة السكان.",
+        rescue: {
+          prompt: "محاولة إنقاذ: أي مؤشر يقرّبنا أكثر من قياس التنمية؟",
+          choices: [
+            { id: "a", text: "مؤشر التنمية البشرية (أمل الحياة، التمدرس، الدخل).", correct: true },
+            { id: "b", text: "عدد السيارات المستوردة فقط.", correct: false }
+          ],
+          feedback: "جيد جداً! حددت البعد البشري للتنمية."
+        }
+      },
+      {
+        id: "cog-03", domain: "cognitive", domainLabel: "معرفي", subject: "التاريخ • وثيقة",
+        skill: "التمييز بين السبب المباشر والعميق", title: "تفكيك جذور التحولات الكبرى",
+        doc: "«غالباً ما يختزل المتعلمون اندلاع أزمة أو صراع في حادث عابر، متغافلين عن التراكمات الاقتصادية والسياسية.»",
+        question: "كيف نميّز معرفياً بين السبب العميق والظرفي؟",
+        hints: ["تلميح 1: العميق يتراكم عبر الزمن؛ الظرفي يعجّل بالانفجار.", "تلميح 2: ابحث عن البنية قبل الشرارة."],
+        options: [
+          { id: "o1", label: "السبب الظرفي وحده يكفي لتفسير تحول استمر عقوداً.", errorType: "concept", errorTitle: "تعثر معرفي: تغليب العرضي", whyWrong: "الحادث العابر يسرّع اللحظة، لكن البنية هي التي تهيّئها." },
+          { id: "o2", label: "الأسباب العميقة تراكمية وهيكلية، والظرفية شرارة تعجيل.", errorType: null }
+        ],
+        modelAnswer: "الأسباب العميقة تراكمية وهيكلية، والظرفية شرارة تعجيل.",
+        goldenRule: "كل تحول كبير له جذور بنيوية وشرارة تفجير.",
+        rescue: {
+          prompt: "محاولة إنقاذ: أي عنصر يُعدّ سبباً عميقاً؟",
+          choices: [
+            { id: "a", text: "اختلالات اقتصادية وتنافس نفوذ ممتد.", correct: true },
+            { id: "b", text: "خبر صحفي في يوم واحد.", correct: false }
+          ],
+          feedback: "ممتاز! فرّقت بين البنية والحدث العابر."
+        }
+      },
+      {
+        id: "cog-04", domain: "cognitive", domainLabel: "معرفي", subject: "الجغرافيا • خريطة",
+        skill: "المجال والتهيئة", title: "تفاوت المجال والاندماج",
+        doc: "«لا تتوزع الأنشطة والخدمات بالتساوي داخل المجال؛ فبعض المناطق تتحول إلى أقطاب جاذبة وأخرى تبقى هوامش.»",
+        question: "ما الدلالة المعرفية لمفهوم «التفاوت المجالي»؟",
+        hints: ["تلميح 1: ركّز على عدم التجانس في التجهيز والولوج.", "تلميح 2: ليس مجرد مسافة جغرافية."],
+        options: [
+          { id: "o1", label: "تساوي الكثافة والخدمات في كل أجزاء التراب.", errorType: "concept", errorTitle: "تعثر معرفي: تعميم غير دقيق", whyWrong: "التفاوت المجالي يعني بالضبط اختلاف الجاذبية والتجهيز." },
+          { id: "o2", label: "اختلاف توزيع الثروات والخدمات والفرص بين مكونات المجال.", errorType: null }
+        ],
+        modelAnswer: "اختلاف توزيع الثروات والخدمات والفرص بين مكونات المجال.",
+        goldenRule: "المجال الجغرافي منتَج اجتماعي وتنظيمي غير متجانس.",
+        rescue: {
+          prompt: "محاولة إنقاذ: ما أثر التفاوت المجالي الحاد؟",
+          choices: [
+            { id: "a", text: "ضغط على المراكز وهشاشة في الهوامش.", correct: true },
+            { id: "b", text: "اختفاء الحاجة إلى سياسات التهيئة.", correct: false }
+          ],
+          feedback: "أحسنت! ربطت المفهوم بأثره المجالي."
+        }
+      },
+
+      // === الجانب المهاري والدعامات (4 أمثلة) ===
+      {
+        id: "skill-01", domain: "skill", domainLabel: "مهاري", subject: "الجغرافيا • مبيان",
+        skill: "الوصف مقابل التفسير", title: "قراءة مبيان وتفاوت مجالي",
+        doc: "«ارتفاع نسبة التمدين في محور ساحلي مقابل بطء التجهيز في مناطق داخلية.»",
+        question: "أي صياغة تمثّل تفسيراً جغرافياً صحيحاً؟",
+        hints: ["تلميح 1: التفسير يجيب عن «لماذا» لا عن «كم».", "تلميح 2: ابحث عن العوامل التنظيمية والمجالية."],
+        options: [
+          { id: "o1", label: "النسبة في الساحل أكبر بـ 25 نقطة.", errorType: "method", errorTitle: "خلط منهجي: وصف مكان التفسير", whyWrong: "هذا وصف/مقارنة رقمية وليس تفسيراً للعوامل." },
+          { id: "o2", label: "يتعزز التباين بتمركز الاستثمارات والخدمات في المحاور الساحلية.", errorType: null }
+        ],
+        modelAnswer: "يتعزز التباين بتمركز الاستثمارات والخدمات في المحاور الساحلية.",
+        goldenRule: "الوصف = ماذا وأين وكم؟ | التفسير = لماذا وكيف تفاعل؟",
+        rescue: {
+          prompt: "محاولة إنقاذ: أي سؤال يختبر «التفسير»؟",
+          choices: [
+            { id: "a", text: "ما العوامل المفسّرة لتفاوت التجهيز؟", correct: true },
+            { id: "b", text: "ما وحدة القياس في الجدول؟", correct: false }
+          ],
+          feedback: "أحسنت! حددت سؤال التفسير بدقة."
+        }
+      },
+      {
+        id: "skill-02", domain: "skill", domainLabel: "مهاري", subject: "التاريخ • نص",
+        skill: "وضع السياق التاريخي", title: "بناء سياق وثيقة متماسكة",
+        doc: "«خطاب سياسي يدعو إلى تعبئة الموارد الوطنية ومراجعة الاتفاقيات التجارية عقب أزمة دولية.»",
+        question: "ما العناصر الضرورية لصياغة سياق تاريخي صحيح؟",
+        hints: ["تلميح 1: السياق لا يساوي الفكرة الأساس.", "تلميح 2: اجمع الزمن والمكان والحدث الناظم."],
+        options: [
+          { id: "o1", label: "تلخيص كل فقرات النص في سطر واحد.", errorType: "method", errorTitle: "خلط منهجي: سياق مكان الفكرة", whyWrong: "السياق يضع الحدث في إطاره الزماني والمكاني والتاريخي." },
+          { id: "o2", label: "تحديد الفترة الزمنية، المجال، والحدث المفصلي المؤثر.", errorType: null }
+        ],
+        modelAnswer: "تحديد الفترة الزمنية، المجال، والحدث المفصلي المؤثر.",
+        goldenRule: "السياق = إطار يسبق/يرافق النص، لا إعادة صياغة لمضمونه.",
+        rescue: {
+          prompt: "محاولة إنقاذ: أي عنصر لا يدخل في السياق التاريخي؟",
+          choices: [
+            { id: "a", text: "الإطار الزمني والمجالي للظاهرة.", correct: false },
+            { id: "b", text: "الاستنتاج النهائي الذي يطلب في سؤال آخر.", correct: true }
+          ],
+          feedback: "ممتاز! فصلت بين السياق والتركيب."
+        }
+      },
+      {
+        id: "skill-03", domain: "skill", domainLabel: "مهاري", subject: "الجغرافيا • خريطة",
+        skill: "قراءة الخريطة والمفتاح", title: "توظيف الرموز والتوطين المجالي",
+        doc: "«خريطة توزيع الأنشطة: دوائر كبيرة قرب الموانئ والمحاور الكبرى، ونقط متفرقة في الهوامش.»",
+        question: "ما الخطأ الشائع عند قراءة هذه الخريطة؟",
+        hints: ["تلميح 1: انتبه إلى المفتاح قبل تأويل الشكل.", "تلميح 2: لا تقرأ التوزيع بمعزل عن المجال."],
+        options: [
+          { id: "o1", label: "تجاهل المفتاح والاكتفاء بتخمين الألوان.", errorType: "copy", errorTitle: "تعثر في الدعامة: إهمال المفتاح", whyWrong: "المفتاح هو شفرة القراءة؛ بدونه يصبح التوطين مجرد تخمين." },
+          { id: "o2", label: "ربط حجم الرموز بالمفتاح وتحديد محاور التمركز والهوامش.", errorType: null }
+        ],
+        modelAnswer: "ربط حجم الرموز بالمفتاح وتحديد محاور التمركز والهوامش.",
+        goldenRule: "لا تفسير خرائطياً دون قراءة المفتاح والاتجاه والتوطين.",
+        rescue: {
+          prompt: "محاولة إنقاذ: ماذا يوضح التدرج في حجم الرموز على الخريطة؟",
+          choices: [
+            { id: "a", text: "تفاوت القوة أو الكثافة بين المجالات.", correct: true },
+            { id: "b", text: "عدد الصفحات في الكتاب المدرسي.", correct: false }
+          ],
+          feedback: "ممتاز! ربطت الرمز بالمعنى المجالي."
+        }
+      },
+      {
+        id: "skill-04", domain: "skill", domainLabel: "مهاري", subject: "مشترك • ملصق",
+        skill: "تحليل الصورة والملصق", title: "التمييز بين الوصف والدلالة الضمنية",
+        doc: "«ملصق توجيهي يجمع بين رمز التضامن وشعار اقتصادي في فترة أزمة.»",
+        question: "ما المنهجية السليمة لتحليل الدعامة البصرية؟",
+        hints: ["تلميح 1: ابدأ بما تراه عينك باختصار.", "تلميح 2: انتقل إلى الرسالة المقصودة وسياقها."],
+        options: [
+          { id: "o1", label: "إصدار حكم عام دون ذكر أي عنصر بصري أو سياق.", errorType: "copy", errorTitle: "تعثر في الدعامة: تعميم بلا سند", whyWrong: "التحليل البصري يربط العناصر الظاهرة بالرسالة والسياق." },
+          { id: "o2", label: "وصف العناصر الظاهرة ثم استخراج الرسالة وربطها بالسياق.", errorType: null }
+        ],
+        modelAnswer: "وصف العناصر الظاهرة ثم استخراج الرسالة وربطها بالسياق.",
+        goldenRule: "الدعامة البصرية تُقرأ على مستويين: الظاهر (وصف) والضمني (دلالة).",
+        rescue: {
+          prompt: "محاولة إنقاذ: أين تضع السياق عند تحليل ملصق؟",
+          choices: [
+            { id: "a", text: "لإسناد الرسالة وتفسير غايتها الحقيقية.", correct: true },
+            { id: "b", text: "لتجاهل الرموز والشعارات.", correct: false }
+          ],
+          feedback: "أحسنت! السياق يثبّت الدلالة."
+        }
+      },
+
+      // === الجانب الوجداني والمنهجي (4 أمثلة) ===
+      {
+        id: "aff-01", domain: "affective", domainLabel: "وجداني ومنهجي", subject: "مشترك • منهجية",
+        skill: "تجاوز «البياض» وإدارة الوقت", title: "التعامل مع سؤال تركيبي صعب",
+        doc: "«أمام سؤال مركب يبدو غامضاً، يتوقف كثير من المتعلمين أو يكتبون فقرة غير منظمة.»",
+        question: "ما التصرف المنهجي والوجداني الأنجع؟",
+        hints: ["تلميح 1: قسّم المهمة إلى خطوات صغيرة.", "تلميح 2: ابدأ برؤوس أقلام قبل التحرير."],
+        options: [
+          { id: "o1", label: "ترك السؤال جانباً والارتباك في باقي الورقة.", errorType: "anxiety", errorTitle: "تعثر وجداني: أثر الرهبة", whyWrong: "الارتباك يستهلك التركيز؛ خطة مصغرة تعيد لك السيطرة." },
+          { id: "o2", label: "تفكيك المطلوب إلى عناصر، كتابة مسودة مختصرة، ثم الربط.", errorType: null }
+        ],
+        modelAnswer: "تفكيك المطلوب إلى عناصر، كتابة مسودة مختصرة، ثم الربط.",
+        goldenRule: "الخطأ في التدريب أداة تشخيص لا حكم على قيمتك.",
+        rescue: {
+          prompt: "محاولة إنقاذ: كيف تقلل من ضغط الامتحان عملياً؟",
+          choices: [
+            { id: "a", text: "توزيع الوقت وتحديد الكلمات المفاتيح لكل مطلوب.", correct: true },
+            { id: "b", text: "الكتابة العشوائية السريعة دون قراءة السؤال.", correct: false }
+          ],
+          feedback: "ممتاز! التنظيم الهادئ يرفع الدقة."
+        }
+      },
+      {
+        id: "aff-02", domain: "affective", domainLabel: "وجداني ومنهجي", subject: "مشترك • تتبع",
+        skill: "الاستفادة من دفتر الأخطاء", title: "تحويل التعثر إلى خطة مراجعة",
+        doc: "«تكرار نفس النوع من الخطأ في أكثر من حصة يبيّن حاجة إلى مراجعة مركّزة لا إلى إعادة قراءة عشوائية.»",
+        question: "كيف توظف دفتر الأخطاء بذكاء قبل الفرض أو الامتحان؟",
+        hints: ["تلميح 1: صنّف الأخطاء حسب النوع لا حسب التاريخ فقط.", "تلميح 2: ركّز على القاعدة الذهبية المرتبطة بكل زلة."],
+        options: [
+          { id: "o1", label: "تجاهل الأخطاء السابقة والبدء من الصفر دون فرز.", errorType: "anxiety", errorTitle: "تعثر منهجي: مراجعة عشوائية", whyWrong: "تجاهل نمط الخطأ يرفع احتمال تكراره تحت الضغط." },
+          { id: "o2", label: "فرز أكثر الأخطاء تكراراً والتدرب على محاولة إنقاذها.", errorType: null }
+        ],
+        modelAnswer: "فرز أكثر الأخطاء تكراراً والتدرب على محاولة إنقاذها.",
+        goldenRule: "مراجعة 3 أخطاء متكررة بوعي أفضل من قراءة 20 صفحة بشرود.",
+        rescue: {
+          prompt: "محاولة إنقاذ: ما الخطوة الأخيرة لتثبيت مهارة بعد تصحيحها؟",
+          choices: [
+            { id: "a", text: "إنجاز تمرين إنقاذ قصير بنفس المهارة دون مساعدة.", correct: true },
+            { id: "b", text: "إغلاق الدفتر مباشرة بعد قراءة التصحيح.", correct: false }
+          ],
+          feedback: "رائع! التطبيق المستقل هو الذي يثبّت الأثر."
+        }
+      },
+      {
+        id: "aff-03", domain: "affective", domainLabel: "وجداني ومنهجي", subject: "مشترك • تركيز",
+        skill: "تجنب السرد المتوازي في المقارنة", title: "الانتقال من التردد إلى الحسم",
+        doc: "«معطيان حول تطور التجهيز في مجالين مختلفين خلال نفس العقد، مع شعور بالارتباك أمام تعدد الأرقام.»",
+        question: "كيف تصوغ مقارنة منهجية فعالة دون تشتت؟",
+        hints: ["تلميح 1: لا تكتب فقرة للمجال الأول ثم أخرى للثاني دون ربط.", "تلميح 2: استعمل أدوات التباين أو التقارب."],
+        options: [
+          { id: "o1", label: "ذكر أرقام المجال الأول ثم أرقام المجال الثاني دون تعليق.", errorType: "method", errorTitle: "تعثر منهجي: سرد منفصل", whyWrong: "المقارنة تتطلب إبراز أوجه التشابه والاختلاف ضمن معيار مشترك." },
+          { id: "o2", label: "مقارنة المجالين وفق نفس المؤشر وإبراز الفارق واتجاهه.", errorType: null }
+        ],
+        modelAnswer: "مقارنة المجالين وفق نفس المؤشر وإبراز الفارق واتجاهه.",
+        goldenRule: "المقارنة الناجحة = معيار واحد + ربط صريح بالتشابه أو الاختلاف.",
+        rescue: {
+          prompt: "محاولة إنقاذ: ما العبارة الأنسب لربط مقارنة؟",
+          choices: [
+            { id: "a", text: "على عكس المجال أ، يشهد المجال ب وتيرة أبطأ في...", correct: true },
+            { id: "b", text: "انتهى الكلام عن الوثيقة الأولى.", correct: false }
+          ],
+          feedback: "صحيح! الربط هو جوهر المقارنة."
+        }
+      },
+      {
+        id: "aff-04", domain: "affective", domainLabel: "وجداني ومنهجي", subject: "مشترك • وثيقة",
+        skill: "تجاوز النقل الحرفي بثقة", title: "الاعتماد على الفهم لا الحفظ الآلي",
+        doc: "«دفع تزايد النفقات العسكرية وتراجع المداخيل إلى إعادة ترتيب الأولويات المالية.»",
+        question: "ما الصياغة الأفضل كفكرة أساس دون خوف من الخطأ؟",
+        hints: ["تلميح 1: لا تنسخ الجملة كما هي.", "تلميح 2: اجمع السبب المالي بالنتيجة في جملة مركّزة."],
+        options: [
+          { id: "o1", label: "دفع تزايد النفقات العسكرية وتراجع المداخيل إلى إعادة ترتيب...", errorType: "copy", errorTitle: "تعثر في الدعامة: نقل حرفي", whyWrong: "النقل الحرفي لا يبيّن القدرة على التركيب والتكثيف." },
+          { id: "o2", label: "إعادة توجيه السياسة المالية تحت ضغط اختلال التوازنات.", errorType: null }
+        ],
+        modelAnswer: "إعادة توجيه السياسة المالية تحت ضغط اختلال التوازنات.",
+        goldenRule: "الفكرة الأساس = تكثيف المعنى في جملة اسمية دقيقة.",
+        rescue: {
+          prompt: "محاولة إنقاذ: ما الخطوة الأولى قبل صياغة الفكرة الأساس؟",
+          choices: [
+            { id: "a", text: "فهم السياق واستبعاد التفاصيل الثانوية.", correct: true },
+            { id: "b", text: "نقل أول سطر من الوثيقة.", correct: false }
+          ],
+          feedback: "صحيح! التكثيف يبدأ بالتمييز بين الجوهري والثانوي."
+        }
+      }
+    ];
+
+    function loadState() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          solved: Array.isArray(s.solved) ? s.solved : [],
+          errors: Array.isArray(s.errors) ? s.errors : [],
+          domain: s.domain || "all",
+          guideId: s.guideId || "text"
+        };
+      } catch {
+        return { solved: [], errors: [], domain: "all", guideId: "text" };
+      }
+    }
+    const state = loadState();
+    let hintIndex = 0;
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function renderDocGuides() {
+      const tabs = document.getElementById("docTabs");
+      tabs.innerHTML = DOC_GUIDES.map(g =>
+        `<button class="chip ${state.guideId === g.id ? "active" : ""}" data-g="${g.id}">${g.label}</button>`
+      ).join("");
+      tabs.querySelectorAll("button").forEach(b => b.onclick = () => {
+        state.guideId = b.dataset.g; save(); renderDocGuides();
+      });
+      const current = DOC_GUIDES.find(g => g.id === state.guideId) || DOC_GUIDES[0];
+      document.getElementById("docGuideContent").innerHTML =
+        `<div class="doc-box"><strong>${current.label}:</strong><ol class="steps">${current.steps.map(st => `<li>${st}</li>`).join("")}</ol></div>`;
+    }
+
+    function renderFilters() {
+      const items = [
+        { id: "all", label: "الكل (12)" },
+        { id: "cognitive", label: "المعرفي (4)" },
+        { id: "skill", label: "المهاري والدعامات (4)" },
+        { id: "affective", label: "الوجداني والمنهجي (4)" }
+      ];
+      const wrap = document.getElementById("domainFilters");
+      wrap.innerHTML = items.map(i =>
+        `<button class="chip ${state.domain === i.id ? "active" : ""}" data-d="${i.id}">${i.label}</button>`
+      ).join("");
+      wrap.querySelectorAll("button").forEach(b => b.onclick = () => {
+        state.domain = b.dataset.d; save(); renderFilters(); renderList();
+      });
+    }
+
+    function renderStats() {
+      document.getElementById("solvedCount").textContent = `معالج: ${state.solved.length}/${SCENARIOS.length}`;
+      document.getElementById("errorCount").textContent = `دفتر الأخطاء: ${state.errors.length}`;
+    }
+
+    function renderList() {
+      const list = state.domain === "all" ? SCENARIOS : SCENARIOS.filter(s => s.domain === state.domain);
+      const wrap = document.getElementById("scenariosList");
+      wrap.innerHTML = list.map(s => {
+        const done = state.solved.includes(s.id);
+        return `<article class="card">
+          <div class="meta"><span>${s.subject}</span><span class="tag-${s.domain}">${s.domainLabel}</span></div>
+          <h3>${s.title}</h3>
+          <p class="meta">المهارة: ${s.skill} — ${done ? "✓ تم التثبيت" : "يحتاج دعماً"}</p>
+          <button class="btn" data-open="${s.id}">${done ? "إعادة التدريب" : "ابدأ الوضعية"}</button>
+        </article>`;
+      }).join("");
+      wrap.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openScenario(b.dataset.open));
+    }
+
+    function renderErrors() {
+      const box = document.getElementById("errorLog");
+      if (!state.errors.length) {
+        box.innerHTML = `<p class="meta">لا توجد تعثرات مسجلة حالياً.</p>`;
+        return;
+      }
+      box.innerHTML = `<ul class="error-list">${
+        state.errors.map(e => `<li><strong>${e.domainLabel} — ${e.skill}:</strong> ${e.errorTitle}</li>`).join("")
+      }</ul>`;
+    }
+
+    function openScenario(id) {
+      hintIndex = 0;
+      const s = SCENARIOS.find(x => x.id === id);
+      if (!s) return;
+      const ws = document.getElementById("workshop");
+      ws.innerHTML = `<section class="card">
+        <div class="meta"><span>${s.subject} • ${s.domainLabel}</span><span>المهارة: ${s.skill}</span></div>
+        <h2>${s.title}</h2>
+        <div class="doc-box">${s.doc}</div>
+        <p><strong>${s.question}</strong></p>
+        <div class="options">${s.options.map(o => `<button class="opt-btn" data-opt="${o.id}">${o.label}</button>`).join("")}</div>
+        <div style="margin-top:12px;"><button class="btn secondary" id="hintBtn">تلميح متدرج</button></div>
+        <div id="hintBox"></div><div id="feedbackBox"></div><div id="rescueBox"></div>
+      </section>`;
+      ws.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("hintBtn").onclick = () => {
+        const h = s.hints[Math.min(hintIndex++, s.hints.length - 1)];
+        document.getElementById("hintBox").innerHTML = `<div class="feedback">${h}</div>`;
+      };
+      ws.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => handleAnswer(s, s.options.find(o => o.id === b.dataset.opt)));
+    }
+
+    function handleAnswer(s, opt) {
+      const fb = document.getElementById("feedbackBox");
+      const rb = document.getElementById("rescueBox");
+      if (!opt.errorType) {
+        if (!state.solved.includes(s.id)) state.solved.push(s.id);
+        state.errors = state.errors.filter(e => e.scenarioId !== s.id);
+        save(); renderStats(); renderList(); renderErrors();
+        fb.innerHTML = `<div class="feedback ok"><strong>إجابة موفقة:</strong> ${s.goldenRule}</div>`;
+        rb.innerHTML = "";
+        return;
+      }
+      state.errors = [
+        { scenarioId: s.id, domainLabel: s.domainLabel, skill: s.skill, errorTitle: opt.errorTitle },
+        ...state.errors.filter(e => e.scenarioId !== s.id)
+      ];
+      save(); renderStats(); renderErrors();
+      fb.innerHTML = `<div class="feedback err"><strong>${opt.errorTitle}</strong><p>${opt.whyWrong}</p><p><strong>الصياغة النموذجية:</strong> ${s.modelAnswer}</p><p><strong>القاعدة الذهبية:</strong> ${s.goldenRule}</p></div>`;
+      rb.innerHTML = `<div class="rescue-box"><strong>${s.rescue.prompt}</strong><div class="options">${s.rescue.choices.map(c => `<button class="opt-btn" data-r="${c.id}">${c.text}</button>`).join("")}</div><div id="rf"></div></div>`;
+      rb.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+        const c = s.rescue.choices.find(x => x.id === b.dataset.r);
+        const rf = document.getElementById("rf");
+        if (c.correct) {
+          if (!state.solved.includes(s.id)) state.solved.push(s.id);
+          state.errors = state.errors.filter(e => e.scenarioId !== s.id);
+          save(); renderStats(); renderList(); renderErrors();
+          rf.innerHTML = `<div class="feedback ok">${s.rescue.feedback}</div>`;
+        } else {
+          rf.innerHTML = `<div class="feedback err">قريب؛ راجع القاعدة الذهبية أعلاه ثم أعد المحاولة.</div>`;
+        }
+      });
+    }
+
+    document.getElementById("calmBtn").onclick = () => {
+      document.getElementById("workshop").innerHTML = `<section class="card rescue-box">
+        <h3>محطة تهدئة وتنظيم (60 ثانية)</h3>
+        <p>خذ نفساً عميقاً 4 ثوانٍ، احبسه 2، وأخرجه ببطء. في <strong>مِرساة HG</strong> الخطأ ليس خصماً من قيمتك؛ هو إشارة تحدد لك أين تضبط المنهجية.</p>
+        <p><strong>قاعدة سريعة:</strong> اقرأ المطلوب مرتين ← حدّد الدعامة ← اكتب فكرة واحدة واضحة.</p>
+      </section>`;
+      document.getElementById("workshop").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    document.getElementById("exportBtn").onclick = async () => {
+      const summary = [
+        "مِرساة HG — إعداد: زكرياء الدواويس",
+        `المعالج: ${state.solved.length}/${SCENARIOS.length}`,
+        `التعثرات الحالية: ${state.errors.length}`,
+        ...state.errors.map(e => `- [${e.domainLabel}] ${e.skill}: ${e.errorTitle}`)
+      ].join("\n");
+      const notice = document.getElementById("exportNotice");
+      try {
+        await navigator.clipboard.writeText(summary);
+        notice.innerHTML = `<div class="feedback ok">تم نسخ ملخص السجل إلى الحافظة.</div>`;
+      } catch {
+        notice.innerHTML = `<div class="doc-box"><pre style="margin:0;white-space:pre-wrap;">${summary}</pre></div>`;
+      }
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      state.solved = [];
+      state.errors = [];
+      save();
+      renderStats();
+      renderList();
+      renderErrors();
+      document.getElementById("workshop").innerHTML = "";
+      document.getElementById("exportNotice").innerHTML = "";
+    };
+
+    renderDocGuides(); renderFilters(); renderStats(); renderList(); renderErrors();
+  </script>
+</body>
+</html>
