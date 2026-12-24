@@ -1,15 +1,12 @@
 {
-  "name": "مرساة HG — منصة شاملة لدعم التاريخ والجغرافيا",
+  "name": "مرساة HG",
   "short_name": "مرساة HG",
-  "description": "منصة شاملة لدعم تعثرات التاريخ والجغرافيا في السلك التأهيلي — إعداد وتأطير: زكرياء الدواويس",
+  "description": "منصة شاملة لدعم التاريخ والجغرافيا - السلك التأهيلي",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#0b1622",
-  "theme_color": "#0b1622",
-  "dir": "rtl",
-  "lang": "ar",
+  "background_color": "#0d1b26",
+  "theme_color": "#0d1b26",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -21,13 +18,8 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
+
