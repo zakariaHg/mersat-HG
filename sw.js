@@ -1,4 +1,4 @@
-const CACHE_NAME = "mersat-hg-pwa-v2";
+const CACHE_NAME = "mersat-hg-pwa-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -44,4 +44,3 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(event.request))
   );
 });
-
