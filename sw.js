@@ -1,9 +1,11 @@
-const CACHE_NAME = "mersat-hg-pwa-v1";
+const CACHE_NAME = "mersat-hg-pwa-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./assets/logo.svg"
+  "./icon-192.png",
+  "./icon-512.png",
+  "./logo.svg"
 ];
 
 self.addEventListener("install", (event) => {
@@ -42,3 +44,4 @@ self.addEventListener("fetch", (event) => {
       .catch(() => caches.match(event.request))
   );
 });
+
